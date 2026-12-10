@@ -1,6 +1,16 @@
 # Hermes Verification Enforcer
 
-A standalone extension for Hermes Agent.
+Request a final engineering verification pass after code edits, including visual checks when relevant.
+
+## Purpose and use cases
+
+Use the native pre_verify hook to request one additional verification pass for coding turns that changed files. Encourage actual tests, diff review and visual inspection without introducing an independent model judge.
+
+Typical use cases:
+
+- Remind an agent to run the relevant regression tests after a code change.
+- Request browser or renderer inspection after a frontend edit when available.
+- Require the final report to distinguish checks performed from limitations or pre-existing failures.
 
 ## Installation
 
