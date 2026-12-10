@@ -1,6 +1,6 @@
 [project]
 name = "hermes-verification-enforcer"
-version = "1.0.0"
+version = "2.0.0"
 description = "Request final engineering verification and visual checks after code changes."
 requires-python = ">=3.14"
 dependencies = []
