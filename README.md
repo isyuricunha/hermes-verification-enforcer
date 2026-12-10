@@ -8,14 +8,18 @@ Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with t
 
 ```bash
 hermes plugins install isyuricunha/hermes-verification-enforcer --enable
-hermes plugins doctor ella-verification-enforcer --ci
+hermes plugins doctor verification-enforcer --ci
 ```
+
+## Migrating an existing installation
+
+The installed plugin ID is now `verification-enforcer`. Existing installations using `ella-verification-enforcer` must be migrated explicitly: the native Git updater does not rename non-catalog installations. Back up any plugin-local files, state and configuration first. Stop or disable the old instance using the native plugin manager, migrate its configuration entry and state to the new ID, and install the new name with the instructions above. Do not enable both names at once. Preserve existing state and permissions; do not use a forced reinstall to overwrite a different plugin.
 
 ## Update and removal
 
 ```bash
-hermes plugins update ella-verification-enforcer
-hermes plugins disable ella-verification-enforcer
+hermes plugins update verification-enforcer
+hermes plugins disable verification-enforcer
 ```
 
 Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.

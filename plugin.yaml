@@ -1,4 +1,4 @@
-name: ella-verification-enforcer
+name: verification-enforcer
 version: "1.0.0"
 description: One-shot pre_verify guard that forces a final engineering verification pass after code edits.
 provides_hooks:
