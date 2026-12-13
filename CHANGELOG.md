@@ -2,6 +2,12 @@
 
 <!-- version list -->
 
+## v2.1.0 (2026-12-13)
+
+### Features
+
+* configure verification reminders per profile ([7deb48d](https://github.com/isyuricunha/hermes-verification-enforcer/commit/7deb48d65ac66e5ef2717413fb58766bff5d14f0))
+
 ## v2.0.0 (2026-12-10)
 
 ### Bug Fixes
