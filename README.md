@@ -14,12 +14,23 @@ Typical use cases:
 
 ## Installation
 
-Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with the native plugin manager.
+Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0.0 or a compatible later 1.x release with the native plugin manager.
 
 ```bash
 hermes plugins install isyuricunha/hermes-verification-enforcer --enable
 hermes plugins doctor verification-enforcer --ci
 ```
+
+## When the reminder runs
+
+The plugin needs a coding turn with edited files and a positive native `agent.max_verify_nudges` budget. It requests at most one additional pass per eligible turn; it does not execute tests itself or certify their results. For example, merge the following into the active profile configuration if you want to allow verification reminders:
+
+```yaml
+agent:
+  max_verify_nudges: 1
+```
+
+A budget of zero disables dispatch of `pre_verify` hooks, even if this plugin is enabled. The separate native `agent.verify_on_stop` mechanism is not required by this plugin. The budget also affects other plugins using `pre_verify`; choose it deliberately. If you prefer verification through ordinary task instructions, keep this plugin disabled.
 
 ## Migrating an existing installation
 
