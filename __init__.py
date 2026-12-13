@@ -23,7 +23,7 @@ def _visual_paths(changed_paths):
     return hits
 
 
-def _pre_verify(coding=False, attempt=0, changed_paths=None, **kwargs):
+def _pre_verify(coding=False, attempt=0, changed_paths=None, *, reminders=None, **kwargs):
     # pre_verify only matters for coding turns with edited files.
     if not coding:
         return None
@@ -43,18 +43,36 @@ def _pre_verify(coding=False, attempt=0, changed_paths=None, **kwargs):
         "appropriate project checks and tests, and distinguish new failures from "
         "pre-existing problems. Review non-trivial changes. "
     )
+    if reminders:
+        message = reminders["general"]
     visual = _visual_paths(changed_paths)
     if visual:
         shown = ", ".join(visual[:8]) + (f" (+{len(visual)-8} more)" if len(visual) > 8 else "")
-        message += (
-            "Visual changes detected (" + shown + "): exercise the affected interface "
-            "in a browser or renderer when available and inspect the result. "
-        )
-    message += ("Report the checks actually performed, observed results, and any "
-                "limitations. Changed paths: " + changed)
+        if reminders:
+            message += reminders["visual"].replace("{files}", shown)
+        else:
+            message += (
+                "Visual changes detected (" + shown + "): exercise the affected interface "
+                "in a browser or renderer when available and inspect the result. "
+            )
+    if reminders:
+        message += reminders["closing"] + changed
+    else:
+        message += ("Report the checks actually performed, observed results, and any "
+                    "limitations. Changed paths: " + changed)
 
     return {"action": "continue", "message": message}
 
 
 def register(ctx):
-    ctx.register_hook("pre_verify", _pre_verify)
+    reminders = ctx.get_config("reminders", None)
+    if not isinstance(reminders, dict) or not all(
+        isinstance(reminders.get(key), str) and reminders[key].strip()
+        for key in ("general", "visual", "closing")
+    ) or "{files}" not in reminders["visual"]:
+        reminders = None
+
+    def verify(coding=False, attempt=0, changed_paths=None, **kwargs):
+        return _pre_verify(coding, attempt, changed_paths, reminders=reminders)
+
+    ctx.register_hook("pre_verify", verify)
